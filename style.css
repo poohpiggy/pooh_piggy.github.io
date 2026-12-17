@@ -215,8 +215,8 @@ img { display: block; max-width: 100%; }
 
 .group-title { margin: 1.85rem 0 .75rem; font-size: 1.1rem; }
 .tiles { display: grid; gap: .95rem; }
-.ae-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tool-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ae-tiles, .mod-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile, .device {
   display: flex;
   flex-direction: column;
@@ -259,7 +259,6 @@ footer {
 
 @media (max-width: 50rem) {
   .intro { gap: 1.5rem; }
-  .tool-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 37.5rem) {
   .page { width: calc(100% - 2rem); }
@@ -269,6 +268,6 @@ footer {
   .intro h1 { font-size: clamp(2.9rem, 12vw, 4.5rem); }
   .portrait { justify-self: start; width: min(100%, 9.2rem); margin: .35rem 0 .45rem .55rem; }
   .portrait img { border-radius: 1rem; }
-  .featured, .ae-tiles, .tool-tiles, .setup-tiles { grid-template-columns: minmax(0, 1fr); }
+  .featured, .ae-tiles, .mod-tiles, .tool-tiles, .setup-tiles { grid-template-columns: minmax(0, 1fr); }
   .featured { gap: 1.2rem; }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Personal site of poohpiggy, covering Android virtualization, device maintenance and small tools.">
+  <meta name="description" content="Personal site of poohpiggy, covering Android virtualization, Windhawk mods, device maintenance and small tools.">
   <meta name="theme-color" content="#f4f4f8">
   <link rel="canonical" href="https://poohpiggy.github.io/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://poohpiggy.github.io/">
@@ -12,7 +12,7 @@
   <link rel="icon" href="https://avatars.githubusercontent.com/u/120317771?s=256" sizes="256x256">
   <title>poohpiggy · Home</title>
   <script src="theme.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,12 +37,12 @@
         <div class="intro-copy">
           <p class="role">Electrical engineering student</p>
           <h1 id="intro-title"><span>Hi, I'm</span> poohpiggy<span class="period">.</span></h1>
-          <p class="bio">I like writing code and fixing the devices I use. Lately I've been working on Android virtual machines and keeping notes on ROM fixes and debugging.</p>
+          <p class="bio">I like writing code and fixing the devices I use. Lately I've been working on Android virtual machines, writing a few Windhawk mods for Windows, and keeping notes on ROM fixes and debugging.</p>
           <div class="actions">
             <a class="button primary" href="#work">See my projects</a>
             <a class="button secondary" href="https://github.com/poohpiggy">GitHub</a>
           </div>
-          <p class="languages-used">C · Python · PowerShell</p>
+          <p class="languages-used">C · C++ · Python · PowerShell</p>
         </div>
         <div class="portrait" aria-hidden="true">
           <img src="https://avatars.githubusercontent.com/u/120317771?s=256" width="256" height="256" alt="">
@@ -52,7 +52,7 @@
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <h2 id="work-title">Projects</h2>
-          <p>Android virtual machines, an API adapter, a few tools, and a small game you can play in your browser.</p>
+          <p>Android virtual machines, an API adapter, Windhawk mods, a few tools, and a small game you can play in your browser.</p>
         </div>
         <article class="featured" aria-labelledby="redmagic-title">
           <div class="featured-copy">
@@ -73,18 +73,19 @@
             <div class="runtime-node runtime-core"><strong>RedMagicEMU</strong></div>
             <div class="runtime-node"><span>Guest</span><strong>NX809J · Android 16</strong></div>
           </figure>
+        </article>
 
         <article class="featured" aria-labelledby="adp-title">
           <div class="featured-copy">
             <p class="feature-label">API adapter</p>
             <h3 id="adp-title">TencentADP2API</h3>
-            <p>Turns a Tencent ADP (education edition) agent into an OpenAI-compatible endpoint. Streaming, reasoning output, and text-level tool-call bridging, so any client with a configurable base URL can use it.</p>
+            <p>Turns a Tencent ADP (education edition) agent into an OpenAI-compatible endpoint. Streaming, reasoning output, text-level tool-call bridging, and several app keys routed through one port, so any client with a configurable base URL can use it.</p>
             <div class="actions">
-              <a class="button feature-button" href="https://github.com/poohpiggy/TencentADP2API/releases/download/v1.0.0/tencent-adp-2api.zip">Download</a>
+              <a class="button feature-button" href="https://github.com/poohpiggy/TencentADP2API/releases/download/v1.0.6/tencent-adp-2api-v1.0.6.zip">Download</a>
               <a class="button feature-secondary" href="https://github.com/poohpiggy/TencentADP2API">Repository</a>
             </div>
             <div class="links">
-              <a href="https://github.com/poohpiggy/TencentADP2API/releases/tag/v1.0.0">Release notes · v1.0.0</a>
+              <a href="https://github.com/poohpiggy/TencentADP2API/releases/tag/v1.0.6">Release notes · v1.0.6</a>
               <a href="https://github.com/poohpiggy/TencentADP2API#readme">Setup guide</a>
             </div>
           </div>
@@ -94,7 +95,20 @@
             <div class="runtime-node"><span>Upstream</span><strong>Tencent ADP API</strong></div>
           </figure>
         </article>
-        </article>
+
+        <h3 class="group-title">Windhawk mods</h3>
+        <div class="tiles mod-tiles">
+          <article class="tile">
+            <h4>Fix Task Manager Startup App Names</h4>
+            <p>Windows 11 Task Manager shows raw .exe filenames and an empty Publisher for Win32 apps on the first open of the Startup apps page. The mod waits briefly for the background file-info read so the real names and publishers show up right away, without touching the registry. Merged into the Windhawk collection.</p>
+            <div class="links"><a href="https://github.com/poohpiggy/windhawk-mods/blob/main/mods/taskmgr-startup-names.wh.cpp">Source</a><a href="https://github.com/ramensoftware/windhawk-mods/pull/8402">Upstream PR</a></div>
+          </article>
+          <article class="tile">
+            <h4>New Outlook Patcher</h4>
+            <p>Removes the email list ad, OneDrive banner, ad panels, tips popups and the sidebar / title bar promotion entries in New Outlook (olk.exe), and opens WebView2 DevTools with F12. A port of NewOutlookPatcher into a single Windhawk mod, with no .NET and no registry changes.</p>
+            <div class="links"><a href="https://github.com/poohpiggy/windhawk-mods/blob/feat/new-outlook-patcher/mods/new-outlook-patcher.wh.cpp">Source</a><a href="https://github.com/ramensoftware/windhawk-mods/pull/8868">Upstream PR</a></div>
+          </article>
+        </div>
 
         <h3 class="group-title">ROMs adapted for AE</h3>
         <div class="tiles ae-tiles">
@@ -110,8 +124,13 @@
           </article>
         </div>
 
-        <h3 class="group-title">Tools and a game</h3>
+        <h3 class="group-title">Tools, contributions and a game</h3>
         <div class="tiles tool-tiles">
+        <article class="tile compact">
+          <h4>ASoftware iOS for Android</h4>
+          <p>Runs iOS 16 / 26 / 27 in an app on a stock Android phone. I moved the app's hard-coded UI text into strings.xml across the setup, settings, logs, credits, port-request and guest screens so it can be translated (5 PRs merged).</p>
+          <a class="card-link" href="https://github.com/alpersamur3/asoft-ios-android">View project</a>
+        </article>
         <article class="tile compact">
           <h4>ThinkPad Maintenance Utilities Kit</h4>
           <p>Utilities for restoring machine information after a motherboard replacement, with a bilingual guide, EFI notes, and a read-only Windows checker.</p>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="poohpiggy 的个人主页，记录 Android 虚拟机、设备维护和自己做的小工具。">
+  <meta name="description" content="poohpiggy 的个人主页，记录 Android 虚拟机、Windhawk 插件、设备维护和自己做的小工具。">
   <meta name="theme-color" content="#f4f4f8">
   <link rel="canonical" href="https://poohpiggy.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://poohpiggy.github.io/">
@@ -12,7 +12,7 @@
   <link rel="icon" href="https://avatars.githubusercontent.com/u/120317771?s=256" sizes="256x256">
   <title>poohpiggy · 个人主页</title>
   <script src="theme.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -37,12 +37,12 @@
         <div class="intro-copy">
           <p class="role">电气在读</p>
           <h1 id="intro-title"><span>你好，我是</span> poohpiggy<span class="period">.</span></h1>
-          <p class="bio">平时写点代码，修修手上的设备。最近主要在做 Android 虚拟机，也会把修 ROM、查问题的过程记下来。</p>
+          <p class="bio">平时写点代码，修修手上的设备。最近主要在做 Android 虚拟机，也会写点 Windows 的 Windhawk 插件，把修 ROM、查问题的过程记下来。</p>
           <div class="actions">
             <a class="button primary" href="#work">看看我做的东西</a>
             <a class="button secondary" href="https://github.com/poohpiggy">GitHub</a>
           </div>
-          <p class="languages-used">C · Python · PowerShell</p>
+          <p class="languages-used">C · C++ · Python · PowerShell</p>
         </div>
         <div class="portrait" aria-hidden="true">
           <img src="https://avatars.githubusercontent.com/u/120317771?s=256" width="256" height="256" alt="">
@@ -52,7 +52,7 @@
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <h2 id="work-title">做过的项目</h2>
-          <p>虚拟机、API 适配、实用工具，还有一个可以在浏览器里玩的小游戏。</p>
+          <p>虚拟机、API 适配、Windhawk 插件、实用工具，还有一个可以在浏览器里玩的小游戏。</p>
         </div>
         <article class="featured" aria-labelledby="redmagic-title">
           <div class="featured-copy">
@@ -79,13 +79,13 @@
           <div class="featured-copy">
             <p class="feature-label">API 适配</p>
             <h3 id="adp-title">TencentADP2API</h3>
-            <p>把学校 / 教育版的腾讯智能体平台应用接成 OpenAI 兼容接口。支持流式对话、思考过程输出和文本级工具调用桥接，任何能改 baseURL 的客户端都能直接接。</p>
+            <p>把学校 / 教育版的腾讯智能体平台应用接成 OpenAI 兼容接口。支持流式对话、思考过程输出、文本级工具调用桥接和多模型共用同一端口，任何能改 baseURL 的客户端都能直接接。</p>
             <div class="actions">
-              <a class="button feature-button" href="https://github.com/poohpiggy/TencentADP2API/releases/download/v1.0.0/tencent-adp-2api.zip">下载</a>
+              <a class="button feature-button" href="https://github.com/poohpiggy/TencentADP2API/releases/download/v1.0.6/tencent-adp-2api-v1.0.6.zip">下载</a>
               <a class="button feature-secondary" href="https://github.com/poohpiggy/TencentADP2API">项目仓库</a>
             </div>
             <div class="links">
-              <a href="https://github.com/poohpiggy/TencentADP2API/releases/tag/v1.0.0">更新记录 · v1.0.0</a>
+              <a href="https://github.com/poohpiggy/TencentADP2API/releases/tag/v1.0.6">更新记录 · v1.0.6</a>
               <a href="https://github.com/poohpiggy/TencentADP2API#如何获取-appkey">配置说明</a>
             </div>
           </div>
@@ -95,6 +95,20 @@
             <div class="runtime-node"><span>上游</span><strong>腾讯 ADP 接口</strong></div>
           </figure>
         </article>
+
+        <h3 class="group-title">Windhawk 插件</h3>
+        <div class="tiles mod-tiles">
+          <article class="tile">
+            <h4>Fix Task Manager Startup App Names</h4>
+            <p>Windows 11 任务管理器首次打开「启动应用」页时，Win32 程序会显示原始 .exe 文件名、发布者一栏空白。插件在读取文件版本信息时短暂等待后台加载完成，首次打开就能看到正确的名称和发布者，不改注册表。已合并进 Windhawk 官方库。</p>
+            <div class="links"><a href="https://github.com/poohpiggy/windhawk-mods/blob/main/mods/taskmgr-startup-names.wh.cpp">源码</a><a href="https://github.com/ramensoftware/windhawk-mods/pull/8402">官方库 PR</a></div>
+          </article>
+          <article class="tile">
+            <h4>New Outlook Patcher</h4>
+            <p>新版 Outlook（olk.exe）去广告与精简：屏蔽邮件列表首条广告、OneDrive 横幅、广告面板、提示弹窗，以及侧边栏和标题栏的推广入口，按 F12 打开 WebView2 开发者工具。把 NewOutlookPatcher 移植成单个 Windhawk 插件，不用 .NET、不改注册表。</p>
+            <div class="links"><a href="https://github.com/poohpiggy/windhawk-mods/blob/feat/new-outlook-patcher/mods/new-outlook-patcher.wh.cpp">源码</a><a href="https://github.com/ramensoftware/windhawk-mods/pull/8868">官方库 PR</a></div>
+          </article>
+        </div>
 
         <h3 class="group-title">AE 虚拟机适配</h3>
         <div class="tiles ae-tiles">
@@ -110,8 +124,13 @@
           </article>
         </div>
 
-        <h3 class="group-title">工具和小游戏</h3>
+        <h3 class="group-title">工具、贡献和小游戏</h3>
         <div class="tiles tool-tiles">
+        <article class="tile compact">
+          <h4>ASoftware iOS for Android</h4>
+          <p>在普通 Android 手机上跑 iOS 的模拟器（iOS 16 / 26 / 27）。我给它做了 strings.xml 适配：把初始设置、设置项、日志、致谢、端口申请和主界面上写死的界面文本抽成资源，为翻译做准备（5 个 PR 已合并）。</p>
+          <a class="card-link" href="https://github.com/alpersamur3/asoft-ios-android">查看项目</a>
+        </article>
         <article class="tile compact">
           <h4>ThinkPad Maintenance Utilities Kit</h4>
           <p>换主板后恢复机器信息。仓库里有中英双语教程、EFI 分析笔记和 Windows 只读查询工具。</p>
