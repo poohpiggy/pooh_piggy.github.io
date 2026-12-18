@@ -78,6 +78,30 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 .navigation a:hover, .languages a:hover { color: var(--accent); }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .icon-moon, :root:not([data-theme="dark"]) .icon-sun { display: none; }
 .languages {
   gap: .15rem;
   padding: .2rem;
@@ -256,6 +280,13 @@ footer {
   color: var(--muted);
   font-size: .875rem;
 }
+.not-found { padding-block: clamp(3.2rem, 7vw, 6rem); }
+.not-found h1 {
+  margin: .4rem 0 .9rem;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -.05em;
+}
+.not-found .actions { margin-top: 1.55rem; }
 
 @media (max-width: 50rem) {
   .intro { gap: 1.5rem; }
